@@ -1,0 +1,167 @@
+<html>
+<head>
+    <title>Login Page</title>
+    <style>
+        body {
+            background-image: url('pizza.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .top-heading {
+            position: absolute;
+            top: 20px;
+            color: rgb(54, 9, 218);
+            font-size: 80px; 
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .login-container {
+            background-color: rgba(0, 0, 0, 0.75);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.5);
+            width: 320px;
+        }
+
+        label {
+            color: seashell;
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input[type="email"], 
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        .show-password-container {
+            color: seashell;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #ff4500;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #e03e00;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+<h1 class="top-heading">Food Order App</h1>
+
+<div class="login-container">
+    <h2 style="color: seashell; text-align: center; margin-top: 0;">Login</h2>
+    <form id="loginForm" onsubmit="return validateLogin(event)">
+        <label>Email :</label>
+        <input type="email" id="emailField" placeholder="Enter your email" required>
+        
+        <label>Password :</label>
+        <input type="password" id="passwordField" placeholder="Enter password" required>
+        
+        <div class="show-password-container">
+            <input type="checkbox" id="showPass" onclick="togglePassword()"> 
+            <label for="showPass" style="margin-bottom: 0; cursor: pointer;">Show Password</label>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<script>
+    const FIXED_EMAIL = "pranav.17827@sakec.ac.in";
+    const FIXED_PASS = "Pranav@367";
+
+    function validateLogin(event) {
+        event.preventDefault();
+
+        var email = document.getElementById("emailField").value;
+        var pass = document.getElementById("passwordField").value;
+
+        if (email === FIXED_EMAIL && pass === FIXED_PASS) {
+            // Updated path to ensure it works when files are in the same folder
+            window.location.href = "Menu.html"; 
+        } else {
+            alert("Invalid Email or Password. Please try again.");
+            document.getElementById("passwordField").value = "";
+        }
+        return false;
+    }
+
+    function togglePassword() {
+        var x = document.getElementById("passwordField");
+        if (x.type === "password") {
+            x.type = "text";
+        } else {
+            x.type = "password";
+        }
+    }
+// Mock database of registered emails
+const registeredUsers = ["test@example.com", "admin@pizza.com", "pranav.17827@sakec.ac.in"];
+
+function validatePasswords(event) {
+    event.preventDefault(); // Prevent actual submission for this demo
+
+    var email = document.getElementsByName("email")[0].value;
+    var p1 = document.getElementById("passwordField").value;
+    var p2 = document.getElementById("confirmPasswordField").value;
+
+    // 1. Check if email exists in our "database"
+    if (!registeredUsers.includes(email)) {
+        alert("Email not valid! Please proceed to sign up.");
+        return false;
+    }
+
+    // 2. Validate passwords match
+    if (p1 !== p2) {
+        alert("Passwords do not match!");
+        return false;
+    }
+
+    alert("Login Successful!");
+    return true;
+}
+
+function togglePassword() {
+    var p1 = document.getElementById("passwordField");
+    var p2 = document.getElementById("confirmPasswordField");
+    var showPass = document.getElementById("showPass");
+
+    p1.type = showPass.checked ? "text" : "password";
+    p2.type = showPass.checked ? "text" : "password";
+}
+</script>
+
+</body>
+</html>

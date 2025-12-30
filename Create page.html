@@ -1,0 +1,146 @@
+<html>
+<head>
+    <title>Login Page</title>
+    <style>
+        body {
+            background-image: url('pizza.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Top Heading Style */
+        .top-heading {
+            position: absolute;
+            top: 20px;
+            color: rgb(54, 9, 218);
+            /* Reduced from 4cm to be more responsive, but kept large as requested */
+            font-size: 4cm; 
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            margin: 0;
+            font-weight: bold;
+            text-align: center;
+            width: 100%;
+        }
+
+        .login-container {
+            background-color: rgba(0, 0, 0, 0.75);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.5);
+            width: 320px;
+            margin-top: 100px; /* Space for the large heading */
+        }
+
+        label {
+            color: seashell;
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="email"], 
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        .show-password-container {
+            color: seashell;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .show-password-container input {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #ff4500;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #e03e00;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+<h1 class="top-heading">Food Order App</h1>
+
+<div class="login-container">
+    <h2 style="color: seashell; text-align: center; margin-top: 0;">Create New Account</h2>
+    <form onsubmit="return validatePasswords(event)">
+        <label>Name :</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+        
+        <label>Email :</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+        
+        <label>Password :</label>
+        <input type="password" name="password" id="passwordField" placeholder="Enter password" required>
+
+        <label>Confirm Password :</label>
+        <input type="password" name="confirmPassword" id="confirmPasswordField" placeholder="Confirm password" required>
+
+        <div class="show-password-container">
+            <input type="checkbox" id="showPass" onclick="togglePassword()"> 
+            <label for="showPass" style="margin-bottom: 0; cursor: pointer;">Show Password</label>
+        </div>
+
+        <button type="submit">Login</button>
+    </form>
+</div>
+
+<script>
+    function togglePassword() {
+        var p1 = document.getElementById("passwordField");
+        var p2 = document.getElementById("confirmPasswordField");
+        var showPass = document.getElementById("showPass");
+
+        if (showPass.checked) {
+            p1.type = "text";
+            p2.type = "text";
+        } else {
+            p1.type = "password";
+            p2.type = "password";
+        }
+    }
+
+    function validatePasswords(event) {
+        var p1 = document.getElementById("passwordField").value;
+        var p2 = document.getElementById("confirmPasswordField").value;
+
+        if (p1 !== p2) {
+            alert("Passwords do not match!");
+            event.preventDefault(); // Stops the form from submitting
+            return false;
+        }
+        alert("Account created successfully!");
+        return true;
+    }
+</script>
